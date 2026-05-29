@@ -1,0 +1,99 @@
+C51 COMPILER V9.60.7.0   TUBE                                                              02/10/2025 19:10:59 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE TUBE
+OBJECT MODULE PLACED IN .\Objects\tube.obj
+COMPILER INVOKED BY: D:\keil\C51\BIN\C51.EXE tube.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\tube.ls
+                    -t) TABS(2) OBJECT(.\Objects\tube.obj)
+
+line level    source
+
+   1          #include <REGX52.H>
+   2          
+   3          //数码管显示缓存区
+   4          unsigned char tube_Buf[9]={0,10,10,10,10,10,10,10,10};
+   5          
+   6          //数码管段码表
+   7          unsigned char tubeTable[]={ 
+   8          0xc0,  //0
+   9          0xf9,  //1
+  10          0xa4,  //2
+  11          0xb0,  //3
+  12          0x99,  //4
+  13          0x92,  //5
+  14          0x82,  //6
+  15          0xf8,  //7
+  16          0x80,  //8
+  17          0x90,  //9
+  18          0xff,  //空
+  19          0x88,  //A
+  20          0x83,  //B
+  21          0xc6,  //C
+  22          0xa1,  //D
+  23          0x86,  //E
+  24          0x8e,  //F
+  25          0xbf,  //- 第17个
+  26          0x7f, //.
+  27          0xc0&0x7f,  //0.
+  28          0xb0&0x7f, //3. 
+  29          0x88
+  30          };
+  31          
+  32          /**
+  33            * @brief  设置显示缓存区
+  34            * @param  Location 要设置的位置，范围：1~8
+  35            * @param  Number 要设置的字符，范围：段码表索引范围
+  36            * @retval 无
+  37            */
+  38          void tube_SetBuf(unsigned char Location,Number)
+  39          {
+  40   1        tube_Buf[Location]=Number;
+  41   1      }
+  42          
+  43          /**
+  44            * @brief  数码管扫描显示,配合tube_Loop函数
+  45            * @param  Location 要显示的位置，范围：1~8
+  46            * @param  Number 要显示的数字，范围：段码表索引范围
+  47            * @retval 无
+  48            */
+  49          void tube_Scan(unsigned char Location,Number)
+  50          {
+  51   1        P0=0xff;        //段码清0，消影
+  52   1        P2 = P2 & 0x1F | 0xE0;      // P27~P25清零，再定位Y7C
+  53   1        P2 &= 0x1F;           // P27~P25清零
+  54   1        P0 = 1<<(Location-1);         // 位选
+C51 COMPILER V9.60.7.0   TUBE                                                              02/10/2025 19:10:59 PAGE 2   
+
+  55   1        P2 = P2 & 0x1F | 0xC0;      // P27~P25清零，再定位Y6C
+  56   1        P2 &= 0x1F;           // P27~P25清零
+  57   1        P0=tubeTable[Number]; //段选段码输出
+  58   1        P2 = P2 & 0x1F | 0xE0;      // P27~P25清零，再定位Y7C
+  59   1        P2 &= 0x1F;           // P27~P25清零
+  60   1      }
+  61          
+  62          /**
+  63            * @brief  数码管驱动函数，在中断中调用
+  64            * @param  无
+  65            * @retval 无
+  66            */
+  67          void tube_Loop(void)
+  68          {
+  69   1        static unsigned char i=1;
+  70   1          tube_Scan(i,tube_Buf[i]);   
+  71   1        i++;
+  72   1        if(i>=9){i=1;}
+  73   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     95    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =     32    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

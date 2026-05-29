@@ -1,0 +1,5 @@
+".\Objects\main.obj",
+".\Objects\HC138.obj",
+".\Objects\keyinde.obj" 
+TO ".\Objects\project" 
+PRINT(".\Listings\project.m51") RAMSIZE(256) 

@@ -1,0 +1,341 @@
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                    02/20/2025  12:54:57  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.4.0, INVOKED BY:
+D:\KEIL\C51\BIN\BL51.EXE .\Objects\main.obj, .\Objects\ultrasonic.obj, .\Objects\timer1.obj, .\Objects\tube.obj TO .\Obj
+>> ects\A PRINT (.\Listings\A.m51) RAMSIZE (256)
+
+
+MEMORY MODEL: SMALL WITH FLOATING POINT ARITHMETIC
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\main.obj (MAIN)
+  .\Objects\ultrasonic.obj (ULTRASONIC)
+  .\Objects\timer1.obj (TIMER1)
+  .\Objects\tube.obj (TUBE)
+  D:\KEIL\C51\LIB\C51FPS.LIB (?C?FPMUL)
+  D:\KEIL\C51\LIB\C51FPS.LIB (?C?FCAST)
+  D:\KEIL\C51\LIB\C51FPS.LIB (?C?CASTF)
+  D:\KEIL\C51\LIB\C51FPS.LIB (?C?FPGETOPN)
+  D:\KEIL\C51\LIB\C51S.LIB (?C_STARTUP)
+  D:\KEIL\C51\LIB\C51S.LIB (?C?LNEG)
+  D:\KEIL\C51\LIB\C51S.LIB (?C_INIT)
+
+
+LINK MAP OF MODULE:  .\Objects\A (MAIN)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     0029H     UNIT         ?DT?TUBE
+            DATA    0031H     0004H     UNIT         ?DT?MAIN
+            IDATA   0035H     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+            CODE    0003H     0015H     UNIT         ?PR?TIMER1INIT?TIMER1
+                    0018H     0003H                  *** GAP ***
+            CODE    001BH     0003H     ABSOLUTE     
+            CODE    001EH     01D3H     UNIT         ?C?LIB_CODE
+            CODE    01F1H     008CH     UNIT         ?C_C51STARTUP
+            CODE    027DH     006AH     UNIT         ?PR?TIMER1IR?MAIN
+            CODE    02E7H     0062H     UNIT         ?PR?MAIN?MAIN
+            CODE    0349H     004CH     UNIT         ?PR?GETDIS?ULTRASONIC
+            CODE    0395H     003BH     UNIT         ?PR?_TUBE_SCAN?TUBE
+            CODE    03D0H     0039H     UNIT         ?C_INITSEG
+            CODE    0409H     001BH     UNIT         ?PR?TUBE_LOOP?TUBE
+            CODE    0424H     0011H     UNIT         ?PR?TIMER0INIT?ULTRASONIC
+            CODE    0435H     0009H     UNIT         ?PR?_TUBE_SETBUF?TUBE
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\A (MAIN)
+
+
+SEGMENT
+  +--> CALLED SEGMENT
+---------------------
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  02/20/2025  12:54:57  PAGE 2
+
+
+?PR?TIMER1IR?MAIN
+  +--> ?PR?TUBE_LOOP?TUBE
+
+?PR?TUBE_LOOP?TUBE
+  +--> ?PR?_TUBE_SCAN?TUBE
+
+*** NEW ROOT ***************************************************
+
+?C_C51STARTUP
+  +--> ?PR?MAIN?MAIN
+  +--> ?C_INITSEG
+
+?PR?MAIN?MAIN
+  +--> ?PR?TIMER1INIT?TIMER1
+  +--> ?PR?TIMER0INIT?ULTRASONIC
+  +--> ?PR?GETDIS?ULTRASONIC
+  +--> ?PR?_TUBE_SETBUF?TUBE
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\A (MAIN)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        MAIN
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0080H         PUBLIC        P0
+  D:00A0H         PUBLIC        P2
+  B:0080H.5       PUBLIC        P0_5
+  C:02E7H         PUBLIC        main
+  D:0031H         PUBLIC        count
+  D:0032H         PUBLIC        duty
+  D:008DH         PUBLIC        TH1
+  D:008BH         PUBLIC        TL1
+  D:0033H         PUBLIC        count1
+  D:0034H         PUBLIC        d
+  C:027DH         PUBLIC        timer1IR
+  -------         PROC          MAIN
+  C:02E7H         LINE#         8
+  C:02E7H         LINE#         9
+  C:02E7H         LINE#         10
+  C:02EAH         LINE#         11
+  C:02EDH         LINE#         12
+  C:02F5H         LINE#         13
+  C:02F8H         LINE#         14
+  C:02F8H         LINE#         15
+  C:02F8H         LINE#         16
+  C:02FDH         LINE#         17
+  C:0306H         LINE#         18
+  C:0314H         LINE#         19
+  C:0328H         LINE#         20
+  C:0338H         LINE#         21
+  C:033FH         LINE#         22
+  C:033FH         LINE#         23
+  C:0342H         LINE#         24
+  C:0344H         LINE#         26
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  02/20/2025  12:54:57  PAGE 3
+
+
+  C:0344H         LINE#         27
+  C:0347H         LINE#         28
+  C:0347H         LINE#         29
+  -------         ENDPROC       MAIN
+  -------         PROC          TIMER1IR
+  C:027DH         LINE#         33
+  C:029AH         LINE#         35
+  C:029DH         LINE#         36
+  C:02A0H         LINE#         37
+  C:02A2H         LINE#         38
+  C:02A4H         LINE#         39
+  C:02ABH         LINE#         40
+  C:02ABH         LINE#         41
+  C:02AEH         LINE#         42
+  C:02B1H         LINE#         43
+  C:02B1H         LINE#         44
+  C:02B9H         LINE#         45
+  C:02BEH         LINE#         46
+  C:02BEH         LINE#         47
+  C:02C0H         LINE#         48
+  C:02C0H         LINE#         49
+  C:02C7H         LINE#         50
+  C:02C7H         LINE#         51
+  C:02CAH         LINE#         52
+  C:02CCH         LINE#         53
+  C:02CCH         LINE#         55
+  -------         ENDPROC       TIMER1IR
+  -------         ENDMOD        MAIN
+
+  -------         MODULE        ULTRASONIC
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0080H         PUBLIC        P0
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  C:0349H         PUBLIC        getdis
+  D:00C0H         PUBLIC        P4
+  D:00C8H         PUBLIC        P5
+  D:00E8H         PUBLIC        P6
+  D:00F8H         PUBLIC        P7
+  D:00A8H         PUBLIC        IE
+  D:00B8H         PUBLIC        IP
+  D:00D8H         PUBLIC        CCON
+  B:0090H.1       PUBLIC        RX
+  B:0090H.0       PUBLIC        TX
+  D:0098H         PUBLIC        SCON
+  D:0089H         PUBLIC        TMOD
+  D:0088H         PUBLIC        TCON
+  D:008EH         PUBLIC        AUXR
+  B:0088H.5       PUBLIC        TF0
+  C:0424H         PUBLIC        Timer0Init
+  D:008CH         PUBLIC        TH0
+  D:008AH         PUBLIC        TL0
+  B:0088H.4       PUBLIC        TR0
+  D:00D0H         PUBLIC        PSW
+  -------         PROC          TIMER0INIT
+  C:0424H         LINE#         6
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  02/20/2025  12:54:57  PAGE 4
+
+
+  C:0424H         LINE#         7
+  C:0424H         LINE#         8
+  C:0427H         LINE#         9
+  C:042AH         LINE#         10
+  C:042DH         LINE#         11
+  C:0430H         LINE#         12
+  C:0432H         LINE#         13
+  C:0434H         LINE#         14
+  -------         ENDPROC       TIMER0INIT
+  -------         PROC          GETDIS
+  -------         DO            
+  D:0007H         SYMBOL        dis
+  D:0006H         SYMBOL        num
+  -------         ENDDO         
+  C:0349H         LINE#         16
+  C:0349H         LINE#         17
+  C:0349H         LINE#         19
+  C:034BH         LINE#         20
+  C:034EH         LINE#         21
+  C:0351H         LINE#         22
+  C:0353H         LINE#         23
+  C:0355H         LINE#         24
+  C:0355H         LINE#         25
+  C:0358H         LINE#         26
+  C:035DH         LINE#         27
+  C:035FH         LINE#         28
+  C:0363H         LINE#         29
+  C:0365H         LINE#         30
+  C:0368H         LINE#         31
+  C:036AH         LINE#         32
+  C:036CH         LINE#         33
+  C:036EH         LINE#         34
+  C:0374H         LINE#         35
+  C:0377H         LINE#         36
+  C:0377H         LINE#         37
+  C:0379H         LINE#         38
+  C:037BH         LINE#         39
+  C:037CH         LINE#         41
+  C:037CH         LINE#         42
+  C:0394H         LINE#         43
+  C:0394H         LINE#         44
+  C:0394H         LINE#         45
+  -------         ENDPROC       GETDIS
+  -------         ENDMOD        ULTRASONIC
+
+  -------         MODULE        TIMER1
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0080H         PUBLIC        P0
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  D:00C0H         PUBLIC        P4
+  D:00C8H         PUBLIC        P5
+  B:00A8H.7       PUBLIC        EA
+  D:00E8H         PUBLIC        P6
+  D:00F8H         PUBLIC        P7
+  D:00A8H         PUBLIC        IE
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  02/20/2025  12:54:57  PAGE 5
+
+
+  D:00B8H         PUBLIC        IP
+  D:00D8H         PUBLIC        CCON
+  D:0098H         PUBLIC        SCON
+  D:0089H         PUBLIC        TMOD
+  D:0088H         PUBLIC        TCON
+  D:008EH         PUBLIC        AUXR
+  B:00A8H.3       PUBLIC        ET1
+  B:0088H.7       PUBLIC        TF1
+  C:0003H         PUBLIC        Timer1Init
+  D:008DH         PUBLIC        TH1
+  D:008BH         PUBLIC        TL1
+  B:0088H.6       PUBLIC        TR1
+  D:00D0H         PUBLIC        PSW
+  -------         PROC          TIMER1INIT
+  C:0003H         LINE#         4
+  C:0003H         LINE#         5
+  C:0003H         LINE#         6
+  C:0006H         LINE#         7
+  C:0009H         LINE#         8
+  C:000CH         LINE#         9
+  C:000FH         LINE#         10
+  C:0011H         LINE#         11
+  C:0013H         LINE#         13
+  C:0015H         LINE#         14
+  C:0017H         LINE#         15
+  -------         ENDPROC       TIMER1INIT
+  -------         ENDMOD        TIMER1
+
+  -------         MODULE        TUBE
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0080H         PUBLIC        P0
+  D:00A0H         PUBLIC        P2
+  C:0395H         PUBLIC        _tube_Scan
+  D:0009H         PUBLIC        tubeTable
+  C:0409H         PUBLIC        tube_Loop
+  D:0028H         PUBLIC        tube_Buf
+  C:0435H         PUBLIC        _tube_SetBuf
+  -------         PROC          _TUBE_SETBUF
+  D:0007H         SYMBOL        Location
+  D:0004H         SYMBOL        Number
+  C:0435H         LINE#         47
+  C:0435H         LINE#         48
+  C:0435H         LINE#         49
+  C:043DH         LINE#         50
+  -------         ENDPROC       _TUBE_SETBUF
+  -------         PROC          _TUBE_SCAN
+  D:0007H         SYMBOL        Location
+  D:0004H         SYMBOL        Number
+  C:0395H         LINE#         58
+  C:0395H         LINE#         59
+  C:0395H         LINE#         60
+  C:0398H         LINE#         61
+  C:03A0H         LINE#         62
+  C:03A3H         LINE#         63
+  C:03B2H         LINE#         64
+  C:03BAH         LINE#         65
+  C:03BDH         LINE#         66
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  02/20/2025  12:54:57  PAGE 6
+
+
+  C:03C4H         LINE#         67
+  C:03CCH         LINE#         68
+  C:03CFH         LINE#         69
+  -------         ENDPROC       _TUBE_SCAN
+  -------         PROC          TUBE_LOOP
+  -------         DO            
+  D:0008H         SYMBOL        i
+  -------         ENDDO         
+  C:0409H         LINE#         76
+  C:0409H         LINE#         77
+  C:0409H         LINE#         79
+  C:0417H         LINE#         80
+  C:0419H         LINE#         81
+  C:0423H         LINE#         82
+  -------         ENDPROC       TUBE_LOOP
+  -------         ENDMOD        TUBE
+
+  -------         MODULE        ?C?FPMUL
+  C:001EH         PUBLIC        ?C?FPMUL
+  -------         ENDMOD        ?C?FPMUL
+
+  -------         MODULE        ?C?FCAST
+  C:012EH         PUBLIC        ?C?FCASTC
+  C:0129H         PUBLIC        ?C?FCASTI
+  C:0124H         PUBLIC        ?C?FCASTL
+  -------         ENDMOD        ?C?FCAST
+
+  -------         MODULE        ?C?CASTF
+  C:0162H         PUBLIC        ?C?CASTF
+  -------         ENDMOD        ?C?CASTF
+
+  -------         MODULE        ?C?LNEG
+  C:01E3H         PUBLIC        ?C?LNEG
+  -------         ENDMOD        ?C?LNEG
+
+Program Size: data=54.0 xdata=0 code=1083
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

@@ -1,0 +1,36 @@
+C51 COMPILER V9.60.7.0   HC138                                                             02/13/2025 15:48:53 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE HC138
+OBJECT MODULE PLACED IN .\Objects\HC138.obj
+COMPILER INVOKED BY: D:\keil\C51\BIN\C51.EXE HC138.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\HC138.
+                    -lst) TABS(2) OBJECT(.\Objects\HC138.obj)
+
+line level    source
+
+   1          #include <REGX52.H>
+   2          
+   3          void HC138(unsigned char Y)
+   4          {
+   5   1        switch(Y)
+   6   1        {
+   7   2          case 4: P2 = (P2 & 0x1f) | 0x80; break;
+   8   2          case 5: P2 = (P2 & 0x1f) | 0xa0; break;
+   9   2          case 6: P2 = (P2 & 0x1f) | 0xc0; break;
+  10   2          case 7: P2 = (P2 & 0x1f) | 0xe0; break;
+  11   2        }
+  12   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     51    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

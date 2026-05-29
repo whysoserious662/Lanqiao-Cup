@@ -1,0 +1,56 @@
+C51 COMPILER V9.60.7.0   TIMER1                                                            02/10/2025 19:10:59 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE TIMER1
+OBJECT MODULE PLACED IN .\Objects\timer1.obj
+COMPILER INVOKED BY: D:\keil\C51\BIN\C51.EXE timer1.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\timer
+                    -1.lst) TABS(2) OBJECT(.\Objects\timer1.obj)
+
+line level    source
+
+   1          #include <REGX52.H>
+   2          
+   3          void Timer1Init(void)   //1毫秒@12.000MHz
+   4          {
+   5   1        TMOD &= 0x0F;   //设置定时器模式
+   6   1        TL1 = 0x18;   //设置定时初值
+   7   1        TH1 = 0xFC;   //设置定时初值
+   8   1        TF1 = 0;    //清除TF1标志
+   9   1        TR1 = 1;    //定时器1开始计时
+  10   1          //记得使能！！！
+  11   1          ET1 = 1;         // 允许定时器0中断
+  12   1          EA = 1;          // 开启全局中断
+  13   1      }
+  14          
+  15          
+  16          
+  17          //中断1000毫秒
+  18          /*unsigned int count=0;
+  19          void time() interrupt 3
+  20          {
+  21            TL1 = 0x18;   
+  22            TH1 = 0xFC;
+  23            count++;
+  24            if(count>=1000)
+  25            {
+  26              count=0;
+  27              
+  28            }
+  29          
+  30            
+  31          } */
+  32          
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     18    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

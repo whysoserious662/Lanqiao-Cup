@@ -1,0 +1,6 @@
+".\Objects\main.obj",
+".\Objects\HC138.obj",
+".\Objects\keymat.obj",
+".\Objects\timer1.obj" 
+TO ".\Objects\A" 
+PRINT(".\Listings\A.m51") RAMSIZE(256) 

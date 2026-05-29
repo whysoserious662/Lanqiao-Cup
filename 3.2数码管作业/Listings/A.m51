@@ -1,0 +1,193 @@
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                    02/10/2025  19:10:59  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.4.0, INVOKED BY:
+D:\KEIL\C51\BIN\BL51.EXE .\Objects\main.obj, .\Objects\tube.obj, .\Objects\timer1.obj TO .\Objects\A PRINT (.\Listings\A
+>> .m51) RAMSIZE (256)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\main.obj (MAIN)
+  .\Objects\tube.obj (TUBE)
+  .\Objects\timer1.obj (TIMER1)
+  D:\KEIL\C51\LIB\C51S.LIB (?C_STARTUP)
+  D:\KEIL\C51\LIB\C51S.LIB (?C_INIT)
+
+
+LINK MAP OF MODULE:  .\Objects\A (MAIN)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     0020H     UNIT         ?DT?TUBE
+            DATA    0028H     0002H     UNIT         ?DT?MAIN
+            IDATA   002AH     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+            CODE    0003H     0012H     UNIT         ?PR?TIMER1INIT?TIMER1
+                    0015H     0006H                  *** GAP ***
+            CODE    001BH     0003H     ABSOLUTE     
+            CODE    001EH     008CH     UNIT         ?C_C51STARTUP
+            CODE    00AAH     0052H     UNIT         ?PR?TIME?MAIN
+            CODE    00FCH     004DH     UNIT         ?PR?MAIN?MAIN
+            CODE    0149H     003BH     UNIT         ?PR?_TUBE_SCAN?TUBE
+            CODE    0184H     002BH     UNIT         ?C_INITSEG
+            CODE    01AFH     001BH     UNIT         ?PR?TUBE_LOOP?TUBE
+            CODE    01CAH     0009H     UNIT         ?PR?_TUBE_SETBUF?TUBE
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\A (MAIN)
+
+
+SEGMENT
+  +--> CALLED SEGMENT
+---------------------
+?PR?TIME?MAIN
+  +--> ?PR?TUBE_LOOP?TUBE
+
+?PR?TUBE_LOOP?TUBE
+  +--> ?PR?_TUBE_SCAN?TUBE
+
+*** NEW ROOT ***************************************************
+
+?C_C51STARTUP
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  02/10/2025  19:10:59  PAGE 2
+
+
+  +--> ?PR?MAIN?MAIN
+  +--> ?C_INITSEG
+
+?PR?MAIN?MAIN
+  +--> ?PR?TIMER1INIT?TIMER1
+  +--> ?PR?_TUBE_SETBUF?TUBE
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\A (MAIN)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        MAIN
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  C:00FCH         PUBLIC        main
+  D:0028H         PUBLIC        count
+  C:00AAH         PUBLIC        time
+  D:008DH         PUBLIC        TH1
+  D:008BH         PUBLIC        TL1
+  -------         PROC          MAIN
+  C:00FCH         LINE#         5
+  C:00FCH         LINE#         6
+  C:00FCH         LINE#         7
+  C:00FFH         LINE#         8
+  C:00FFH         LINE#         9
+  C:00FFH         LINE#         10
+  C:0108H         LINE#         11
+  C:0111H         LINE#         12
+  C:011AH         LINE#         13
+  C:0123H         LINE#         14
+  C:012CH         LINE#         15
+  C:0135H         LINE#         16
+  C:013EH         LINE#         17
+  C:0147H         LINE#         18
+  -------         ENDPROC       MAIN
+  -------         PROC          TIME
+  C:00AAH         LINE#         22
+  C:00C7H         LINE#         24
+  C:00CAH         LINE#         25
+  C:00CDH         LINE#         26
+  C:00D5H         LINE#         27
+  C:00D8H         LINE#         28
+  C:00D8H         LINE#         29
+  C:00DEH         LINE#         30
+  C:00E1H         LINE#         31
+  C:00E1H         LINE#         32
+  -------         ENDPROC       TIME
+  -------         ENDMOD        MAIN
+
+  -------         MODULE        TUBE
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0080H         PUBLIC        P0
+  D:00A0H         PUBLIC        P2
+  C:0149H         PUBLIC        _tube_Scan
+  D:0009H         PUBLIC        tubeTable
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  02/10/2025  19:10:59  PAGE 3
+
+
+  C:01AFH         PUBLIC        tube_Loop
+  D:001FH         PUBLIC        tube_Buf
+  C:01CAH         PUBLIC        _tube_SetBuf
+  -------         PROC          _TUBE_SETBUF
+  D:0007H         SYMBOL        Location
+  D:0004H         SYMBOL        Number
+  C:01CAH         LINE#         38
+  C:01CAH         LINE#         39
+  C:01CAH         LINE#         40
+  C:01D2H         LINE#         41
+  -------         ENDPROC       _TUBE_SETBUF
+  -------         PROC          _TUBE_SCAN
+  D:0007H         SYMBOL        Location
+  D:0004H         SYMBOL        Number
+  C:0149H         LINE#         49
+  C:0149H         LINE#         50
+  C:0149H         LINE#         51
+  C:014CH         LINE#         52
+  C:0154H         LINE#         53
+  C:0157H         LINE#         54
+  C:0166H         LINE#         55
+  C:016EH         LINE#         56
+  C:0171H         LINE#         57
+  C:0178H         LINE#         58
+  C:0180H         LINE#         59
+  C:0183H         LINE#         60
+  -------         ENDPROC       _TUBE_SCAN
+  -------         PROC          TUBE_LOOP
+  -------         DO            
+  D:0008H         SYMBOL        i
+  -------         ENDDO         
+  C:01AFH         LINE#         67
+  C:01AFH         LINE#         68
+  C:01AFH         LINE#         70
+  C:01BDH         LINE#         71
+  C:01BFH         LINE#         72
+  C:01C9H         LINE#         73
+  -------         ENDPROC       TUBE_LOOP
+  -------         ENDMOD        TUBE
+
+  -------         MODULE        TIMER1
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  B:00A8H.7       PUBLIC        EA
+  D:0089H         PUBLIC        TMOD
+  B:00A8H.3       PUBLIC        ET1
+  B:0088H.7       PUBLIC        TF1
+  C:0003H         PUBLIC        Timer1Init
+  D:008DH         PUBLIC        TH1
+  D:008BH         PUBLIC        TL1
+  B:0088H.6       PUBLIC        TR1
+  -------         PROC          TIMER1INIT
+  C:0003H         LINE#         3
+  C:0003H         LINE#         4
+  C:0003H         LINE#         5
+  C:0006H         LINE#         6
+  C:0009H         LINE#         7
+  C:000CH         LINE#         8
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  02/10/2025  19:10:59  PAGE 4
+
+
+  C:000EH         LINE#         9
+  C:0010H         LINE#         11
+  C:0012H         LINE#         12
+  C:0014H         LINE#         13
+  -------         ENDPROC       TIMER1INIT
+  -------         ENDMOD        TIMER1
+
+Program Size: data=43.0 xdata=0 code=461
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

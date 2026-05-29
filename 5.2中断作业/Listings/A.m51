@@ -1,0 +1,147 @@
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                    02/13/2025  15:48:54  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.4.0, INVOKED BY:
+D:\KEIL\C51\BIN\BL51.EXE .\Objects\main.obj, .\Objects\HC138.obj, .\Objects\INT0.obj TO .\Objects\A PRINT (.\Listings\A.
+>> m51) RAMSIZE (256)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\main.obj (MAIN)
+  .\Objects\HC138.obj (HC138)
+  .\Objects\INT0.obj (INT0)
+  D:\KEIL\C51\LIB\C51S.LIB (?C_STARTUP)
+  D:\KEIL\C51\LIB\C51S.LIB (?C_INIT)
+
+
+LINK MAP OF MODULE:  .\Objects\A (MAIN)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     0002H     UNIT         ?DT?MAIN
+            IDATA   000AH     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+            CODE    0003H     0003H     ABSOLUTE     
+            CODE    0006H     008CH     UNIT         ?C_C51STARTUP
+            CODE    0092H     0033H     UNIT         ?PR?_HC138?HC138
+            CODE    00C5H     002EH     UNIT         ?PR?_MIRROR?MAIN
+            CODE    00F3H     0013H     UNIT         ?PR?MAIN?MAIN
+            CODE    0106H     0007H     UNIT         ?C_INITSEG
+            CODE    010DH     0007H     UNIT         ?PR?INT0INIT?INT0
+            CODE    0114H     0003H     UNIT         ?PR?INT0_IR?MAIN
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\A (MAIN)
+
+
+SEGMENT
+  +--> CALLED SEGMENT
+---------------------
+?C_C51STARTUP
+  +--> ?PR?MAIN?MAIN
+  +--> ?C_INITSEG
+
+?PR?MAIN?MAIN
+  +--> ?PR?_HC138?HC138
+  +--> ?PR?INT0INIT?INT0
+  +--> ?PR?_MIRROR?MAIN
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\A (MAIN)
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  02/13/2025  15:48:54  PAGE 2
+
+
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        MAIN
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0080H         PUBLIC        P0
+  C:0114H         PUBLIC        INT0_IR
+  C:00C5H         PUBLIC        _mirror
+  C:00F3H         PUBLIC        main
+  D:0008H         PUBLIC        i
+  D:0009H         PUBLIC        s
+  -------         PROC          _MIRROR
+  D:0007H         SYMBOL        num
+  -------         DO            
+  D:0006H         SYMBOL        result
+  -------         ENDDO         
+  C:00C5H         LINE#         9
+  C:00C5H         LINE#         10
+  C:00C5H         LINE#         11
+  C:00C7H         LINE#         12
+  C:00C9H         LINE#         14
+  C:00E9H         LINE#         15
+  C:00F0H         LINE#         16
+  C:00F2H         LINE#         17
+  -------         ENDPROC       _MIRROR
+  -------         PROC          MAIN
+  C:00F3H         LINE#         19
+  C:00F3H         LINE#         20
+  C:00F3H         LINE#         21
+  C:00F8H         LINE#         22
+  C:00FBH         LINE#         23
+  C:00FBH         LINE#         24
+  C:00FBH         LINE#         25
+  C:0104H         LINE#         26
+  -------         ENDPROC       MAIN
+  -------         PROC          INT0_IR
+  C:0114H         LINE#         30
+  C:0114H         LINE#         32
+  C:0116H         LINE#         33
+  -------         ENDPROC       INT0_IR
+  -------         ENDMOD        MAIN
+
+  -------         MODULE        HC138
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:00A0H         PUBLIC        P2
+  C:0092H         PUBLIC        _HC138
+  -------         PROC          _HC138
+  D:0007H         SYMBOL        Y
+  C:0092H         LINE#         3
+  C:0092H         LINE#         4
+  C:0092H         LINE#         5
+  C:00A1H         LINE#         6
+  C:00A1H         LINE#         7
+  C:00AAH         LINE#         8
+  C:00B3H         LINE#         9
+  C:00BCH         LINE#         10
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  02/13/2025  15:48:54  PAGE 3
+
+
+  C:00C4H         LINE#         11
+  C:00C4H         LINE#         12
+  -------         ENDPROC       _HC138
+  -------         ENDMOD        HC138
+
+  -------         MODULE        INT0
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  B:00A8H.7       PUBLIC        EA
+  C:010DH         PUBLIC        INT0Init
+  B:00A8H.0       PUBLIC        EX0
+  B:0088H.0       PUBLIC        IT0
+  -------         PROC          INT0INIT
+  C:010DH         LINE#         4
+  C:010DH         LINE#         5
+  C:010DH         LINE#         6
+  C:010FH         LINE#         8
+  C:0111H         LINE#         9
+  C:0113H         LINE#         10
+  -------         ENDPROC       INT0INIT
+  -------         ENDMOD        INT0
+
+Program Size: data=11.0 xdata=0 code=279
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)
